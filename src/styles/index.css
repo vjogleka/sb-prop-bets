@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-green: #00C805;
+  --color-green-light: #f0fdf0;
+  --color-red: #FF5000;
+  --color-bg: #ffffff;
+  --color-bg-secondary: #f8f9fa;
+  --color-border: #f0f0f0;
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #6b7280;
+  --color-text-tertiary: #9ca3af;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  overscroll-behavior-y: none;
+}
+
+.scroll-area {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.scroll-area::-webkit-scrollbar {
+  display: none;
+}
+
+/* Live pulse */
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.live-dot {
+  animation: live-pulse 2s ease-in-out infinite;
+}
+
+/* Search highlight */
+@keyframes highlight-fade {
+  0% { background-color: rgba(0, 200, 5, 0.08); }
+  100% { background-color: transparent; }
+}
+.highlight-row {
+  animation: highlight-fade 2s ease-out;
+}
+
+/* Tab underline slide */
+.tab-underline {
+  transition: left 0.25s ease, width 0.25s ease;
+}
+
+/* Tabular numbers for scores */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
